@@ -46,3 +46,60 @@ test("#startabusiness: action mode requires both gates", () => {
   assert.equal(isActionMode({ ...s, githubConnection: "pending" }), false);
   assert.equal(isActionMode({ ...s, chatgptIdentity: "missing" }), false);
 });
+
+import { PHASES, HUMAN_ONLY, isPhaseEnabled } from "../widgets/lifecycle.ts";
+import { phaseEnabled as laetexPhase } from "../widgets/laetex/logic.ts";
+import { phaseEnabled as sabPhase } from "../widgets/startabusiness/logic.ts";
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { LaetexWidget } from "../widgets/laetex/widget.tsx";
+import { StartABusinessWidget } from "../widgets/startabusiness/widget.tsx";
+
+test("lifecycle: merge, deploy, publication are never enabled by a widget", () => {
+  assert.deepEqual(HUMAN_ONLY, ["merge", "deploy", "publication"]);
+  for (const phase of HUMAN_ONLY) {
+    assert.equal(isPhaseEnabled(phase, true), false);
+    assert.equal(laetexPhase(base, phase), false);
+    assert.equal(
+      sabPhase(
+        {
+          chatgptIdentity: "ready",
+          githubConnection: "ready",
+          blueprintStatus: "prepared",
+          classificationStatus: "verified",
+          formationStatus: "ready_for_handoff",
+        },
+        phase,
+      ),
+      false,
+    );
+  }
+  assert.equal(PHASES.length, 7);
+  assert.equal(isPhaseEnabled("execution", false), false);
+  assert.equal(isPhaseEnabled("commit", true), true);
+});
+
+test("render: $LæTæX commit button disabled when unauthorized", () => {
+  const html = renderToStaticMarkup(
+    React.createElement(LaetexWidget, {
+      state: { ...base, sourceControlAuthorized: false },
+    }),
+  );
+  assert.match(html, /<button[^>]*disabled=""[^>]*>commit</);
+});
+
+test("render: #startabusiness locked without gates", () => {
+  const html = renderToStaticMarkup(
+    React.createElement(StartABusinessWidget, {
+      state: {
+        chatgptIdentity: "ready",
+        githubConnection: "missing",
+        blueprintStatus: "not_started",
+        classificationStatus: "unknown",
+        formationStatus: "not_ready",
+      },
+    }),
+  );
+  assert.match(html, /ACTION MODE LOCKED/);
+  assert.match(html, /<button[^>]*disabled=""[^>]*>Prepare blueprint</);
+});

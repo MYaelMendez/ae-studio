@@ -4,6 +4,7 @@ import type {
   StartABusinessAction,
   StartABusinessWidgetProps,
 } from "./types.ts";
+import { isActionMode } from "./logic.ts";
 
 const gateLabel: Record<GateState, string> = {
   ready: "✓",
@@ -53,7 +54,7 @@ export function StartABusinessWidget({
 }: StartABusinessWidgetProps) {
   const identityReady = state.chatgptIdentity === "ready";
   const githubReady = state.githubConnection === "ready";
-  const actionMode = identityReady && githubReady;
+  const actionMode = isActionMode(state);
   const hasDraft = ["draft", "review", "prepared"].includes(
     state.blueprintStatus,
   );
