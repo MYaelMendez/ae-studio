@@ -4,7 +4,7 @@ Núcleo de MYaelMendez: widgets agénticos con contrato, superficie e invariante
 
 ## Widgets
 
-- [$LæTæX](docs/agentic-widgets/LAETEX.md)
+- [$LæTæX](widgets/laetex/README.md)
 - [#startabusiness](widgets/startabusiness/README.md)
 
 ## Origen

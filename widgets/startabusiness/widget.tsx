@@ -3,7 +3,7 @@ import type {
   GateState,
   StartABusinessAction,
   StartABusinessWidgetProps,
-} from "./types";
+} from "./types.ts";
 
 const gateLabel: Record<GateState, string> = {
   ready: "✓",
