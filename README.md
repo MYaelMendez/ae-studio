@@ -7,6 +7,8 @@ Núcleo de MYaelMendez: widgets agénticos con contrato, superficie e invariante
 - [$LæTæX](widgets/laetex/README.md)
 - [#startabusiness](widgets/startabusiness/README.md)
 
+## Dirección
+
 - [Prompt de dirección ChatGPT → Codex](docs/STEERING.md)
 
 ## Origen
